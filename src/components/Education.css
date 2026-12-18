@@ -1,0 +1,118 @@
+.timeline {
+  position: relative;
+  max-width: 780px;
+  padding-left: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  bottom: 18px;
+  width: 2px;
+  background-color: var(--border-subtle);
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__marker {
+  position: absolute;
+  left: -34px;
+  top: 22px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--surface-elevated);
+  border: 2px solid var(--border-strong);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.timeline__marker--current {
+  border-color: var(--accent);
+  background-color: var(--bg-primary);
+  color: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.timeline__card {
+  margin-left: 16px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.timeline__card:hover {
+  border-color: var(--accent-border);
+  transform: translateX(4px);
+}
+
+.timeline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.timeline__degree {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.timeline__status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.timeline__status--current {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.timeline__institution {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: 28px;
+  }
+
+  .timeline::before {
+    left: 13px;
+  }
+
+  .timeline__marker {
+    left: -28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .timeline__card {
+    margin-left: 12px;
+    padding: 20px;
+  }
+}
